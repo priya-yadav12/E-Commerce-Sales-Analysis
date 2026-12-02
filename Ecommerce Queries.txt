@@ -1,0 +1,96 @@
+Q1] Total sales and profit.
+PriyaDB=# SELECT count(*) from ecommerce where Order_ID is NULL OR sales is NULL OR profit is NULL;
+ count
+-------
+     0
+(1 row)
+
+Q2] Sales by category.
+PriyaDB=# select sum(sales) as total_sales,sum(Profit) as total_profit from ecommerce;
+    total_sales     |   total_profit
+--------------------+-------------------
+ 107557063.60000002 | 16378756.85999998
+(1 row)
+
+
+Q3] Profit by region.
+PriyaDB=# select category,sum(sales) as total_sales from ecommerce GROUP BY category ORDER BY total_sales DESC;
+  category   |    total_sales
+-------------+--------------------
+ Furniture   | 12366130.100000003
+ Toys        |        11682698.25
+ Kitchen     | 11611244.100000001
+ Electronics |         11573963.9
+ Books       | 11308702.750000002
+ Groceries   | 11024505.700000003
+ Sports      | 10901690.550000006
+ Clothing    |  9657319.800000003
+ Beauty      |          9077497.3
+ Home Decor  | 8353311.1499999985
+(10 rows)
+
+
+
+Q4] Top 5 products by sales.                                                                  ^
+PriyaDB=# select Region,sum(Profit) as total_profit from ecommerce GROUP BY Region ORDER BY total_profit;
+ region |    total_profit
+--------+--------------------
+ West   | 3705209.8199999994
+ South  | 4046324.5599999987
+ North  |  4210208.410000001
+ East   |  4417014.070000002
+(4 rows)
+
+
+
+Q5] Dicount vs profit impact.
+PriyaDB=# select Product_Name,sum(sales) as total_sales from ecommerce GROUP BY Product_name ORDER BY total_sales DESC LIMIT 5;
+    product_name     |    total_sales
+---------------------+--------------------
+ Action Figure Ipsum | 443897.60000000003
+ Chair Assumenda     |          417538.05
+ Rice A              |             391910
+ Camera Repellendus  |             382185
+ Chair Numquam       |             370956
+(5 rows)
+
+
+PriyaDB=# select Discount,avg(Profit) as avg_profit from ecommerce GROUP BY Discount ORDER BY Discount;
+ discount |     avg_profit
+----------+--------------------
+        0 | 18177.988333333335
+        5 | 18441.283611111114
+       10 | 16489.498219895282
+       15 |  14818.00163157894
+       20 | 13878.840392156868
+(5 rows)
+
+
+
+Q6] Top 10 products by profit.
+PriyaDB=# select Product_Name,sum(profit) as total_profit from ecommerce GROUP BY Product_Name ORDER BY total_profit DESC LIMIT 10;
+      product_name      | total_profit
+------------------------+--------------
+ Action Figure Ipsum    |     89875.71
+ Sugar Excepturi        |     80309.87
+ Chair Numquam          |     80162.41
+ Juicer Inventore       |     77964.03
+ Mixer Grinder Placeat  |     70358.14
+ Perfume Maxime         |     68224.67
+ Wheat Voluptate        |      67741.6
+ Sofa Laboriosam        |     67633.47
+ Board Game Consectetur |     66432.74
+ Mobile Aspernatur      |     66122.26
+(10 rows)
+
+
+Q7] Region performance comparison.
+PriyaDB=# select Region,count(Order_ID) as total_orders,sum(sales) as total_sales, sum(profit) as total_profit from ecommerce GROUP BY Region ORDER BY total_profit DESC;
+ region | total_orders |    total_sales     |    total_profit
+--------+--------------+--------------------+--------------------
+ East   |          264 | 28551105.399999987 |  4417014.070000002
+ North  |          248 | 28060946.049999993 |  4210208.410000001
+ South  |          248 | 26604738.050000012 | 4046324.5599999987
+ West   |          239 |         24340274.1 | 3705209.8199999994
+(4 rows)
+
